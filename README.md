@@ -1,4 +1,4 @@
-# Redis Practice — Chai aur Code Playlist
+# Redis Practice — Code Playlist
 
 > **Complete code from the 9-video Redis playlist by Chai aur Code**
 > All projects configured to run simultaneously on different ports with **Memurai** (Redis for Windows)
