@@ -23,6 +23,17 @@ app.post("/welcome-email", async (req, res) => {
   res.json({ message: "Welcome email job added to the queue!", jobId: job.id });
 });
 
-app.listen(3000, () => {
-  console.log("Server is running on port http://localhost:3000");
+app.get("/", (req, res) => {
+  res.json({
+    project: "07-order-confirmation-jobs-with-bullmq",
+    video: "https://youtu.be/PLkravDUKJN0JWfllRfj0cEcTn2etynCdO?t=22m47s",
+    endpoints: [
+      "POST /welcome-email - Add welcome email job to BullMQ queue"
+    ],
+    note: "Run worker.js separately: node src/worker.js"
+  });
+});
+
+app.listen(3004, () => {
+  console.log("🚀 07-order-confirmation-jobs-with-bullmq API running on http://localhost:3004");
 });

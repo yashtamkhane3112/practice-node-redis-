@@ -31,6 +31,17 @@ app.get("/emails/prcess-one", async (req, res) => {
   res.json({ message: "Email sent", job });
 });
 
-app.listen(3000, () => {
-  console.log("Server is running on port http://localhost:3000");
+app.get("/", (req, res) => {
+  res.json({
+    project: "06-email-queue-with-redis-lists",
+    video: "https://youtu.be/PLkravDUKJN0JWfllRfj0cEcTn2etynCdO?t=12m55s",
+    endpoints: [
+      "POST /emails - Queue an email job",
+      "GET /emails/prcess-one - Process one email from queue"
+    ]
+  });
+});
+
+app.listen(3003, () => {
+  console.log("🚀 06-email-queue-with-redis-lists running on http://localhost:3003");
 });

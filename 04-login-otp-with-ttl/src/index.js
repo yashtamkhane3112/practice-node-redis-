@@ -38,6 +38,18 @@ app.get("/otp/:phone/ttl", async (req, res) => {
   res.json({ ttl });
 });
 
-app.listen(3000, () => {
-  console.log("Server running on port http://localhost:3000");
+app.get("/", (req, res) => {
+  res.json({
+    project: "04-login-otp-with-ttl",
+    video: "https://youtu.be/PLkravDUKJN0JWfllRfj0cEcTn2etynCdO?t=20m24s",
+    endpoints: [
+      "POST /otp - Send OTP to phone",
+      "POST /otp/verify - Verify OTP",
+      "GET /otp/:phone/ttl - Get OTP TTL"
+    ]
+  });
+});
+
+app.listen(3001, () => {
+  console.log("🚀 04-login-otp-with-ttl running on http://localhost:3001");
 });

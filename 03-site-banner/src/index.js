@@ -28,6 +28,19 @@ app.get("/banner/exists", async (req, res) => {
   res.json({ exists: Boolean(exists) });
 });
 
+app.get("/", (req, res) => {
+  res.json({
+    project: "03-site-banner",
+    video: "https://youtu.be/PLkravDUKJN0JWfllRfj0cEcTn2etynCdO?t=19m28s",
+    endpoints: [
+      "POST /banner - Set banner message",
+      "GET /banner - Get banner message",
+      "DELETE /banner - Delete banner",
+      "GET /banner/exists - Check if banner exists"
+    ]
+  });
+});
+
 app.listen(3000, () => {
-  console.log("Server running on http://localhost:3000");
+  console.log("🚀 03-site-banner running on http://localhost:3000");
 });

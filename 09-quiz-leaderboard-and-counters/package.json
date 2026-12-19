@@ -1,7 +1,8 @@
 {
-  "name": "13-quiz-leaderboard-and-counters",
+  "name": "09-quiz-leaderboard-and-counters",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "node src/index.js"
   },

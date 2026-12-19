@@ -26,6 +26,19 @@ app.get("/user/:id/hash", async (req, res) => {
   res.json({ user });
 });
 
-app.listen(3000, () => {
-  console.log("Server is running on port http://localhost:3000");
+app.get("/", (req, res) => {
+  res.json({
+    project: "05-user-profile-cache-json-vs-hash",
+    video: "https://youtu.be/PLkravDUKJN0JWfllRfj0cEcTn2etynCdO?t=16m01s",
+    endpoints: [
+      "POST /user/:id/json - Save user as JSON string",
+      "GET /user/:id/json - Get user from JSON",
+      "POST /user/:id/hash - Save user as Hash",
+      "GET /user/:id/hash - Get user from Hash"
+    ]
+  });
+});
+
+app.listen(3002, () => {
+  console.log("🚀 05-user-profile-cache-json-vs-hash running on http://localhost:3002");
 });
