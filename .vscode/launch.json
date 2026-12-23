@@ -1,0 +1,126 @@
+{
+  "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "🚀 Run All 7 Projects",
+      "configurations": [
+        "03-site-banner",
+        "04-login-otp-with-ttl",
+        "05-user-profile-cache-json-vs-hash",
+        "06-email-queue-with-redis-lists",
+        "07-order-confirmation-jobs-with-bullmq",
+        "08-live-admin-notification-pubsub",
+        "09-quiz-leaderboard-and-counters"
+      ],
+      "stopAll": true
+    },
+    {
+      "name": "📦 Run 07 + Worker (BullMQ)",
+      "configurations": [
+        "07-order-confirmation-jobs-with-bullmq-api",
+        "07-order-confirmation-jobs-with-bullmq-worker"
+      ],
+      "stopAll": true
+    },
+    {
+      "name": "📡 Run 08 Pub/Sub (API + Subscriber)",
+      "configurations": [
+        "08-live-admin-notification-pubsub-api",
+        "08-live-admin-notification-pubsub-subscriber"
+      ],
+      "stopAll": true
+    }
+  ],
+  "configurations": [
+    {
+      "name": "03-site-banner",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/03-site-banner",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/index.js"],
+      "console": "integratedTerminal",
+      "env": { "REDIS_URL": "redis://localhost:6379" }
+    },
+    {
+      "name": "04-login-otp-with-ttl",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/04-login-otp-with-ttl",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/index.js"],
+      "console": "integratedTerminal",
+      "env": { "REDIS_URL": "redis://localhost:6379" }
+    },
+    {
+      "name": "05-user-profile-cache-json-vs-hash",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/05-user-profile-cache-json-vs-hash",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/index.js"],
+      "console": "integratedTerminal",
+      "env": { "REDIS_URL": "redis://localhost:6379" }
+    },
+    {
+      "name": "06-email-queue-with-redis-lists",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/06-email-queue-with-redis-lists",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/index.js"],
+      "console": "integratedTerminal",
+      "env": { "REDIS_URL": "redis://localhost:6379" }
+    },
+    {
+      "name": "07-order-confirmation-jobs-with-bullmq-api",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/07-order-confirmation-jobs-with-bullmq",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/api.js"],
+      "console": "integratedTerminal",
+      "env": { "REDIS_URL": "redis://localhost:6379" }
+    },
+    {
+      "name": "07-order-confirmation-jobs-with-bullmq-worker",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/07-order-confirmation-jobs-with-bullmq",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/worker.js"],
+      "console": "integratedTerminal",
+      "env": { "REDIS_URL": "redis://localhost:6379" }
+    },
+    {
+      "name": "08-live-admin-notification-pubsub-api",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/08-live-admin-notification-pubsub",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/api.js"],
+      "console": "integratedTerminal",
+      "env": { "REDIS_URL": "redis://localhost:6379" }
+    },
+    {
+      "name": "08-live-admin-notification-pubsub-subscriber",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/08-live-admin-notification-pubsub",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/subscriber.js"],
+      "console": "integratedTerminal",
+      "env": { "REDIS_URL": "redis://localhost:6379" }
+    },
+    {
+      "name": "09-quiz-leaderboard-and-counters",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}/09-quiz-leaderboard-and-counters",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["src/index.js"],
+      "console": "integratedTerminal",
+      "env": { "REDIS_URL": "redis://localhost:6379" }
+    }
+  ]
+}
