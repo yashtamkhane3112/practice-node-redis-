@@ -1,0 +1,16 @@
+const { Router } = require("express");
+const DepartmentRepository = require("./department.repository");
+const EmployeeRepository = require("../employees/employee.repository");
+const DepartmentService = require("./department.service");
+const createDepartmentController = require("./department.controller");
+const { validateDepartment } = require("../../validators/department.validator");
+const service = new DepartmentService(new DepartmentRepository(), new EmployeeRepository());
+const controller = createDepartmentController(service);
+const router = Router();
+router.get("/", controller.list);
+router.get("/:id", controller.getById);
+router.post("/", validateDepartment(), controller.create);
+router.put("/:id", validateDepartment(), controller.replace);
+router.patch("/:id", validateDepartment({ partial: true }), controller.update);
+router.delete("/:id", controller.remove);
+module.exports = router;

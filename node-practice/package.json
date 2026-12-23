@@ -1,0 +1,27 @@
+{
+  "name": "node-practice",
+  "version": "1.0.0",
+  "description": "Week-by-week Node.js practice: one runnable example per topic, grouped by day.",
+  "type": "commonjs",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "start:day7": "node week-1/day-7-integration-project/src/server.js",
+    "start:day6": "node week-1/day-6-architecture/02-project-structure/src/server.js",
+    "start:day4-lab": "node week-1/day-4-express-fundamentals/lab-employee-api.js",
+    "start:day5-lab": "node week-1/day-5-rest-api-design/lab-employee-listing-api.js",
+    "check:ts": "tsc --noEmit -p week-1/day-3-pnpm-typescript/02-typescript/tsconfig.json",
+    "demo:package": "node week-1/day-3-pnpm-typescript/01-pnpm-project-setup/01-package-json-and-scripts.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

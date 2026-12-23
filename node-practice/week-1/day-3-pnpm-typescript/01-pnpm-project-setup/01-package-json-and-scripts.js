@@ -1,0 +1,15 @@
+const fs = require("fs");
+const path = require("path");
+const pkgPath = path.join(__dirname, "..", "..", "..", "package.json");
+const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+console.log("name:       ", pkg.name);
+console.log("version:    ", pkg.version, "(semver MAJOR.MINOR.PATCH)");
+console.log("type:       ", pkg.type, "(.js = CommonJS here; 'module' = ESM)");
+console.log("dependencies (runtime, shipped):", Object.keys(pkg.dependencies || {}));
+console.log("devDependencies (tools only)   :", Object.keys(pkg.devDependencies || {}));
+console.log("your scripts you can run with `pnpm run <name>`:");
+Object.entries(pkg.scripts || {}).forEach(([name, cmd]) => console.log(`  pnpm run ${name}  ->  ${cmd}`));
+console.log("\nrun via pnpm?", Boolean(process.env.npm_package_name));
+console.log("npm_package_name:", process.env.npm_package_name);
+console.log("npm_package_version:", process.env.npm_package_version);
+console.log("\ntip: pnpm exec tsc --version  # runs the local TypeScript binary, no global install needed");
